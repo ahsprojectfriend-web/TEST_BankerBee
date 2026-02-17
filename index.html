@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bankers Bee – Hive Diary</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #FFFDF8;
+  padding: 12px;
+}
+h1 { color: #F2A900; text-align: center; }
+.card {
+  background: #fff;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+}
+input, select, textarea, button {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+}
+button {
+  background: #F9B233;
+  border: none;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🐝 Bankers Bee</h1>
+
+<div class="card">
+  <h3>Add Hive</h3>
+  <input id="hiveName" placeholder="Hive Name">
+  <select id="hiveType">
+    <option>Langstroth</option>
+    <option>Top Bar</option>
+    <option>Warre</option>
+  </select>
+  <input id="queenYear" placeholder="Queen Year">
+  <select id="status">
+    <option>Active</option>
+    <option>Inactive</option>
+  </select>
+  <button onclick="saveHive()">Save Hive</button>
+</div>
+
+<div class="card">
+  <h3>Add Inspection</h3>
+  <input id="inspectionHive" placeholder="Hive Name">
+  <label><input type="checkbox" id="brood"> Brood</label>
+  <label><input type="checkbox" id="queen"> Queen Seen</label>
+  <select id="temperament">
+    <option>Calm</option>
+    <option>Defensive</option>
+    <option>Aggressive</option>
+  </select>
+  <textarea id="notes" placeholder="Notes"></textarea>
+  <button onclick="saveInspection()">Save Inspection</button>
+</div>
+
+<script>
+const SCRIPT_URL = "YOUR_SCRIPT_URL_HERE";
+
+/* SAVE HIVE */
+function saveHive() {
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      sheet: "Hives",
+      row: [
+        Date.now(),
+        hiveName.value,
+        hiveType.value,
+        queenYear.value,
+        status.value,
+        new Date().toLocaleString()
+      ]
+    })
+  }).then(() => alert("Hive saved!"));
+}
+
+/* SAVE INSPECTION */
+function saveInspection() {
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      sheet: "Inspections",
+      row: [
+        Date.now(),
+        "",
+        inspectionHive.value,
+        brood.checked,
+        queen.checked,
+        temperament.value,
+        notes.value,
+        new Date().toLocaleString()
+      ]
+    })
+  }).then(() => alert("Inspection saved!"));
+}
+</script>
+
+</body>
+</html>
